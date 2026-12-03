@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABS - Local Agri Breeding & Services</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #faf7f2;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #1b5e20;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      border: 4px solid #c8e6c9;
+     } 
+      .logo-badge {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 104px;
+   height: 104px;
+   border-radius: 50%;
+   background: #ffffff;
+   margin: 0 auto 12px;
+   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+   border: 4px solid #c8e6c9;
+   overflow: hidden;
+ }
+ .logo-badge img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    header p {
+      margin: 8px 0 0;
+      opacity: 0.95;
+    }
+    .page-layout {
+      max-width: 1240px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* Table des matières à gauche */
+    .toc-sidebar {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 16px;
+    }
+    .toc-sidebar h2 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      color: #1b5e20;
+      border-bottom: 2px solid #e8f5e9;
+      padding-bottom: 8px;
+    }
+    .toc-home-btn {
+      width: 100%;
+      text-align: left;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .toc-home-btn:hover {
+      background: #c8e6c9;
+    }
+    .toc-group {
+      margin-bottom: 16px;
+    }
+    .toc-category-title {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      color: #1b5e20;
+      cursor: pointer;
+    }
+    .toc-category-title:hover {
+      text-decoration: underline;
+    }
+    .toc-sublist {
+      list-style: none;
+      margin: 6px 0 0 10px;
+      padding-left: 10px;
+      border-left: 2px solid #c8e6c9;
+    }
+    .toc-sublist li {
+      margin: 5px 0;
+    }
+    .toc-sublink {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: #444;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .toc-sublink:hover {
+      color: #1b5e20;
+      font-weight: bold;
+    }
+    /* Contenu principal */
+    .poster-hero {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 26px;
+      text-align: center;
+    }
+    .poster-hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .poster-initials {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #1b5e20;
+      background: #e8f5e9;
+      padding: 8px 18px;
+      border-radius: 10px;
+      letter-spacing: 3px;
+    }
+    .poster-img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f4f6f4;
+      display: block;
+    }
+    /* Deux grandes diversités à l'entrée */
+    .diversity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .diversity-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #1b5e20;
+    }
+    .diversity-cover {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e8f5e9;
+    }
+    .diversity-body {
+      padding: 18px;
+    }
+    .diversity-body h3 {
+      margin: 0 0 8px;
+      color: #1b5e20;
+      font-size: 1.2rem;
+    }
+    .diversity-body p {
+      margin: 0 0 16px;
+      color: #444;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .btn-open-cat {
+      background: #1b5e20;
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.98rem;
+    }
+    .btn-open-cat:hover {
+      background: #144718;
+    }
+    /* Grille produits d'une diversité */
+    .view-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn-back {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+    .card.highlight {
+      outline: 3px solid #25d366;
+    }
+    .product-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: #e8f5e9;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .price {
+      font-weight: bold;
+      color: #1b5e20;
+      margin: 6px 0 12px;
+    }
+    .btn-add {
+      background: #1b5e20;
+      color: #fff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    /* Panier */
+    .cart-box {
+      margin-top: 32px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-thumb {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .qty-btn {
+      background: #eee;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-remove {
+      background: #ffebee;
+      color: #b71c1c;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .customer-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .customer-fields input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .btn-wa {
+      display: block;
+      text-align: center;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .btn-clear {
+      background: #fbe9e7;
+      color: #c62828;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-badge">
+  <img src="/images/logo.jpeg" alt="Logo LABS - Local Agri Breeding & Services" />
+</div>
+  
+    <h1>Local Agri Breeding & Services</h1>
+    <p>De très bons produits frais et de qualité pour une cuisine efficace, disponibles et livrés</p>
+  </header>
+
+  <div class="page-layout">
+    <!-- Table des matières à gauche -->
+    <aside class="toc-sidebar" id="toc-sidebar"></aside>
+
+    <!-- Zone principale -->
+    <main>
+      <div id="dynamic-view"></div>
+
+      <section class="cart-box">
+        <h2>Mon panier (<span id="cart-count">0</span>)</h2>
+        <div id="cart-items">Votre panier est vide.</div>
+
+        <div class="customer-fields">
+          <input type="text" id="client-name" placeholder="Votre nom (optionnel)" oninput="renderCart()" />
+          <input type="text" id="client-location" placeholder="Votre quartier / lieu de livraison (optionnel)" oninput="renderCart()" />
+        </div>
+
+        <p id="cart-total" style="font-size: 1.15rem; color: #1b5e20; margin-top: 14px;">
+          <strong>Montant total : 0 FCFA</strong>
+        </p>
+
+        <a id="whatsapp-order" class="btn-wa" href="#" target="_blank">Commander sur WhatsApp</a>
+        <button type="button" class="btn-clear" onclick="clearCart()">Vider le panier</button>
+      </section>
+    </main>
+  </div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABS - Local Agri Breeding & Services</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #faf7f2;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #1b5e20;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      border: 4px solid #c8e6c9;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    header p {
+      margin: 8px 0 0;
+      opacity: 0.95;
+    }
+    .page-layout {
+      max-width: 1240px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* Table des matières à gauche */
+    .toc-sidebar {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 16px;
+    }
+    .toc-sidebar h2 {
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      color: #1b5e20;
+      border-bottom: 2px solid #e8f5e9;
+      padding-bottom: 8px;
+    }
+    .toc-home-btn {
+      width: 100%;
+      text-align: left;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .toc-home-btn:hover {
+      background: #c8e6c9;
+    }
+    .toc-group {
+      margin-bottom: 16px;
+    }
+    .toc-category-title {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      color: #1b5e20;
+      cursor: pointer;
+    }
+    .toc-category-title:hover {
+      text-decoration: underline;
+    }
+    .toc-sublist {
+      list-style: none;
+      margin: 6px 0 0 10px;
+      padding-left: 10px;
+      border-left: 2px solid #c8e6c9;
+    }
+    .toc-sublist li {
+      margin: 5px 0;
+    }
+    .toc-sublink {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      color: #444;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .toc-sublink:hover {
+      color: #1b5e20;
+      font-weight: bold;
+    }
+    /* Contenu principal */
+    .poster-hero {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 26px;
+      text-align: center;
+    }
+    .poster-hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .poster-initials {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #1b5e20;
+      background: #e8f5e9;
+      padding: 8px 18px;
+      border-radius: 10px;
+      letter-spacing: 3px;
+    }
+    .poster-img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f4f6f4;
+      display: block;
+    }
+    /* Deux grandes diversités à l'entrée */
+    .diversity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .diversity-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #1b5e20;
+    }
+    .diversity-cover {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e8f5e9;
+    }
+    .diversity-body {
+      padding: 18px;
+    }
+    .diversity-body h3 {
+      margin: 0 0 8px;
+      color: #1b5e20;
+      font-size: 1.2rem;
+    }
+    .diversity-body p {
+      margin: 0 0 16px;
+      color: #444;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .btn-open-cat {
+      background: #1b5e20;
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.98rem;
+    }
+    .btn-open-cat:hover {
+      background: #144718;
+    }
+    /* Grille produits d'une diversité */
+    .view-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn-back {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+    .card.highlight {
+      outline: 3px solid #25d366;
+    }
+    .product-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: #e8f5e9;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .price {
+      font-weight: bold;
+      color: #1b5e20;
+      margin: 6px 0 12px;
+    }
+    .btn-add {
+      background: #1b5e20;
+      color: #fff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    /* Panier */
+    .cart-box {
+      margin-top: 32px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cart-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-thumb {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .qty-btn {
+      background: #eee;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-remove {
+      background: #ffebee;
+      color: #b71c1c;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .customer-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .customer-fields input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .btn-wa {
+      display: block;
+      text-align: center;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+    .btn-clear {
+      background: #fbe9e7;
+      color: #c62828;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  
+
+  <script>
+    const WHATSAPP_NUMBER = '2290196127666';
+    const STORAGE_KEY = 'labs_benin_cart_v2';
+
+    const categories = [
+      {
+        id: 'purees',
+        title: 'Diversités de purées alimentaires & assaisonnements',
+        shortTitle: 'Purées',
+        description: 'Tomate, piments (rouge, vert, en poudre), poisson en poudre, oignon, marinade, épice en poudre, gingembre, ail et arachide.',
+        coverImage: '/images/tomate.jpeg'
+      },
+      {
+        id: 'traiteur',
+        title: 'Service traiteur pâtissier & autres spécialités',
+        shortTitle: 'Traiteur & autres',
+        description: 'Chaussons, chauffe-saucisses, croquettes, pastels, petit cailloux et saucisse.',
+        coverImage: '/images/chaussons.jpeg'
+      }
+    ];
+
+    // Modifie ici les prix (en FCFA) de chaque produit :
+    const products = [
+      // --- Rubrique 1 : Purées ---
+      { id: 17, category: 'purees', name: 'Tomate', price: 1000, image: '/images/tomate.jpeg' },
+      { id: 12, category: 'purees', name: 'Piment rouge', price: 1000, image: '/images/pimentrouge.jpeg' },
+      { id: 13, category: 'purees', name: 'Piment vert', price: 1000, image: '/images/pimentvert.jpeg' },
+      { id: 11, category: 'purees', name: 'Piment en poudre', price: 1000, image: '/images/pimentpoudre.jpeg' },
+      { id: 14, category: 'purees', name: 'Poisson en poudre', price: 2000, image: '/images/poissons.jpeg' },
+      { id: 9,  category: 'purees', name: 'Oignon', price: 1000, image: '/images/oignons.jpeg' },
+      { id: 8,  category: 'purees', name: 'Marinade', price: 1500, image: '/images/marinade.jpeg' },
+      { id: 6,  category: 'purees', name: 'Épice en poudre', price: 1000, image: '/images/epicespoudre.jpeg' },
+      { id: 7,  category: 'purees', name: 'Gingembre', price: 1000, image: '/images/gimgimbre.jpeg' },
+      { id: 1,  category: 'purees', name: 'Ail', price: 1000, image: '/images/ail.jpeg' },
+      { id: 2,  category: 'purees', name: 'Arachide', price: 1000, image: '/images/arachides.jpeg' },
+
+      // --- Rubrique 2 : Autres éléments (service traiteur pâtissier & divers) ---
+      { id: 3,  category: 'traiteur', name: 'Chaussons', price: 1500, image: '/images/chaussons.jpeg' },
+      { id: 4,  category: 'traiteur', name: 'Chauffe-saucisses', price: 2000, image: '/images/chsaucisses.jpeg' },
+      { id: 5,  category: 'traiteur', name: 'Croquettes', price: 1000, image: '/images/croquettes.jpeg' },
+      { id: 10, category: 'traiteur', name: 'Pastels', price: 1500, image: '/images/pastels.jpeg' },
+      { id: 15, category: 'traiteur', name: 'Petit cailloux', price: 1500, image: '/images/ptitcailloux.jpeg' },
+      { id: 16, category: 'traiteur', name: 'Saucisse', price: 2000, image: '/images/saucisse.jpeg' }
+    ];
+
+    let currentView = 'home'; // 'home' | 'purees' | 'traiteur'
+    let highlightedProductId = null;
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function formatPrice(price) {
+      return `${(Number(price) || 0).toLocaleString('fr-FR')} FCFA`;
+    }
+
+    // Construction automatique de la table des matières à gauche
+    function renderTableOfContents() {
+      const toc = document.getElementById('toc-sidebar');
+      let html = `
+        <h2>Table des matières</h2>
+        <button type="button" class="toc-home-btn" onclick="openView('home')">Accueil & Affiche LABS</button>
+      `;
+
+      categories.forEach((cat) => {
+        const items = products.filter((p) => p.category === cat.id);
+        html += `
+          <div class="toc-group">
+            <button type="button" class="toc-category-title" onclick="openView('${cat.id}')">
+              ▸ ${cat.shortTitle}
+            </button>
+            <ul class="toc-sublist">
+              ${items
+                .map(
+                  (item) => `
+                <li>
+                  <button type="button" class="toc-sublink" onclick="openProductInCategory('${cat.id}', ${item.id})">
+                    ${item.name}
+                  </button>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      });
+
+      toc.innerHTML = html;
+    }
+
+    function openView(viewName) {
+      currentView = viewName;
+      highlightedProductId = null;
+      renderMainView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProductInCategory(categoryId, productId) {
+      currentView = categoryId;
+      highlightedProductId = productId;
+      renderMainView();
+      setTimeout(() => {
+        const card = document.getElementById(`product-card-${productId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function renderMainView() {
+      const container = document.getElementById('dynamic-view');
+
+      if (currentView === 'home') {
+        container.innerHTML = `
+          <section class="poster-hero">
+            <div class="poster-hero-header">
+              <span class="poster-initials">LABS</span>
+              <div>
+                <h2 style="margin:0; color:#1b5e20;">Local Agri Breeding & Services</h2>
+                <small style="color:#555;">Affiche publicitaire officielle — Nos deux grands pôles de services</small>
+              </div>
+            </div>
+            <img class="poster-img" src="/images/affiche.jpeg" alt="Affiche publicitaire LABS - Local Agri Breeding & Services" />
+          </section>
+
+          <h2 style="color:#1b5e20; margin-bottom:6px;">Choisissez votre diversité</h2>
+          <p style="margin-top:0; color:#555;">Cliquez sur l'un de nos deux services pour explorer tous les produits disponibles :</p>
+
+          <div class="diversity-grid">
+            ${categories
+              .map(
+                (cat) => `
+              <div class="diversity-card">
+                <img class="diversity-cover" src="${cat.coverImage}" alt="${cat.title}" />
+                <div class="diversity-body">
+                  <h3>${cat.title}</h3>
+                  <p>${cat.description}</p>
+                  <button type="button" class="btn-open-cat" onclick="openView('${cat.id}')">
+                    Entrer dans ${cat.shortTitle} →
+                  </button>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const activeCategory = categories.find((c) => c.id === currentView);
+      const filteredProducts = products.filter((p) => p.category === currentView);
+
+      container.innerHTML = `
+        <div class="view-topbar">
+          <div>
+            <h2 style="margin:0; color:#1b5e20;">${activeCategory ? activeCategory.title : ''}</h2>
+            <p style="margin:4px 0 0; color:#555;">${activeCategory ? activeCategory.description : ''}</p>
+          </div>
+          <button type="button" class="btn-back" onclick="openView('home')">← Retour à l'accueil</button>
+        </div>
+
+        <div class="grid">
+          ${filteredProducts
+            .map(
+              (p) => `
+            <div id="product-card-${p.id}" class="card ${highlightedProductId === p.id ? 'highlight' : ''}">
+              <img class="product-img" src="${p.image}" alt="${p.name}" />
+              <div class="card-body">
+                <div>
+                  <h3>${p.name}</h3>
+                  <div class="price">${formatPrice(p.price)}</div>
+                </div>
+                <button type="button" class="btn-add" onclick="addToCart(${p.id})">Ajouter au panier</button>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.price = product.price;
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const index = cart.findIndex((item) => item.id === productId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter((item) => item.id !== productId);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsDiv = document.getElementById('cart-items');
+      const totalP = document.getElementById('cart-total');
+      const countSpan = document.getElementById('cart-count');
+      const waLink = document.getElementById('whatsapp-order');
+      const clientName = document.getElementById('client-name').value.trim();
+      const clientLocation = document.getElementById('client-location').value.trim();
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countSpan.textContent = totalItems;
+
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = 'Votre panier est vide.';
+        totalP.innerHTML = '<strong>Montant total : 0 FCFA</strong>';
+        let emptyMsg = 'Bonjour LABS (Local Agri Breeding & Services), je souhaite passer une commande.';
+        if (clientName) emptyMsg += `\nNom : ${clientName}`; if (clientLocation) emptyMsg += `\nLieu : ${clientLocation}`;
+        waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(emptyMsg)}`;
+        return;
+      }
+
+      let total = 0;
+      const lines = ['Bonjour LABS (Local Agri Breeding & Services), je souhaite commander :'];
+      if (clientName) lines.push(`Client : ${clientName}`); if (clientLocation) lines.push(`Lieu / Quartier : ${clientLocation}`);
+      lines.push('');
+
+      itemsDiv.innerHTML = '';
+
+      cart.forEach((item) => {
+        const currentProd = products.find((p) => p.id === item.id);
+        const unitPrice = currentProd ? Number(currentProd.price) : Number(item.price);
+        const subtotal = unitPrice * item.qty;
+        total += subtotal;
+
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="cart-item-left">
+            <img class="cart-thumb" src="${item.image}" alt="${item.name}" />
+            <div>
+              <div><strong>${item.name}</strong></div>
+              <div>${formatPrice(unitPrice)} × ${item.qty} = <strong>${formatPrice(subtotal)}</strong></div>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="margin:0 8px;"><strong>${item.qty}</strong></span>
+            <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            <button type="button" class="btn-remove" onclick="removeItem(${item.id})">Supprimer</button>
+          </div>
+        `;
+        itemsDiv.appendChild(row);
+        lines.push(`• ${item.name} (x${item.qty}) :${formatPrice(subtotal)}`);
+      });
+
+      const totalFormatted = formatPrice(total);
+      totalP.innerHTML = `<strong>Montant total : ${totalFormatted}</strong>`; lines.push(`\nMontant total : ${totalFormatted}`);
+      waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    renderTableOfContents();
+    renderMainView();
+    renderCart();
+  </script>
+</body>
+</html>
